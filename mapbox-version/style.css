@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; }
+#map { position: fixed; inset: 0; }
+.panel {
+  position: absolute; z-index: 10; top: 16px; left: 16px; width: min(760px, calc(100% - 32px));
+  background: white; border-radius: 14px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+h1 { margin: 0 0 4px; font-size: 20px; }
+.note { margin: 0 0 12px; color: #555; font-size: 13px; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+.field { position: relative; }
+input { width: 100%; padding: 11px; border: 1px solid #bbb; border-radius: 8px; font-size: 14px; }
+button { padding: 11px 14px; border: 0; border-radius: 8px; background: #1f6feb; color: white; cursor: pointer; font-weight: bold; }
+button:hover { filter: brightness(.95); }
+.samples { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+.samples button { background: #e8f0fe; color: #1f3b68; font-weight: normal; padding: 8px 10px; }
+.status { margin-top: 10px; padding: 10px; border-radius: 8px; background: #f0f3f8; color: #222; font-size: 14px; white-space: pre-wrap; }
+.status.error { background: #ffe8e8; color: #8a0000; }
+.status.ok { background: #e8fff0; color: #075d2b; }
+.suggestions {
+  position: absolute; top: 46px; left: 0; right: 0; background: white; border: 1px solid #ddd;
+  border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.16); display: none; max-height: 240px; overflow: auto; z-index: 99;
+}
+.suggestion { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
+.suggestion:hover { background: #f5f7fb; }
+.suggestion-main { font-weight: bold; font-size: 14px; }
+.suggestion-sub { color: #666; font-size: 12px; margin-top: 2px; }
+@media (max-width: 760px) { .inputs { grid-template-columns: 1fr; } .panel { top: 8px; left: 8px; width: calc(100% - 16px); } }

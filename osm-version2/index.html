@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cebu Navigation - OpenStreetMap</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-panel">
+    <h1>Cebu Navigation - OSM</h1>
+    <p>Search a start and destination place in Cebu, then draw a road-following route.</p>
+
+    <label>Origin</label>
+    <input type="text" id="origin" placeholder="Example: SM City Cebu" />
+
+    <label>Destination</label>
+    <input type="text" id="destination" placeholder="Example: Ayala Center Cebu" />
+
+    <button onclick="findRoute()">Find Route</button>
+
+    <div id="result">Ready.</div>
+  </div>
+
+  <div id="map"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
