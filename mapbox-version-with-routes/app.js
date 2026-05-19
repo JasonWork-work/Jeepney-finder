@@ -18,6 +18,62 @@
   let destinationMarker = null;
   let jeepneyRoutesGeoJSON = null;
 
+  // ===================================
+// CURATED LOCATIONS
+// ===================================
+
+const curatedLocations = {
+  "SM City Cebu": [123.9055, 10.3113],
+  "Ayala Center Cebu": [123.9180, 10.3176],
+  "IT Park": [123.9058, 10.3295],
+  "Colon Street Cebu": [123.8997, 10.2955],
+  "USC Main": [123.8990, 10.3007],
+  "Pardo Church": [123.8725, 10.2814]
+};
+
+// ===================================
+// CURATED ROUTES
+// ===================================
+
+const curatedRoutes = [
+  {
+    code: "04L",
+    name: "SM City Cebu - Ayala",
+    origin: "SM City Cebu",
+    destination: "Ayala Center Cebu"
+  },
+  {
+    code: "17B",
+    name: "IT Park - Ayala",
+    origin: "IT Park",
+    destination: "Ayala Center Cebu"
+  },
+  {
+    code: "12L",
+    name: "Pardo - Colon",
+    origin: "Pardo Church",
+    destination: "Colon Street Cebu"
+  },
+  {
+    code: "01K",
+    name: "USC Main - Colon",
+    origin: "USC Main",
+    destination: "Colon Street Cebu"
+  },
+  {
+    code: "13C",
+    name: "Ayala - Colon",
+    origin: "Ayala Center Cebu",
+    destination: "Colon Street Cebu"
+  },
+  {
+    code: "62B",
+    name: "Pardo - Ayala",
+    origin: "Pardo Church",
+    destination: "Ayala Center Cebu"
+  }
+];
+
   function setStatus(message, type = '') {
     statusBox.textContent = message;
     statusBox.className = 'status ' + type;
@@ -111,6 +167,16 @@
     });
   }
 
+  function getCuratedLocation(name) {
+  return curatedLocations[name] || null;
+}
+
+function getCuratedRoute(origin, destination) {
+  return curatedRoutes.find(route =>
+    route.origin.toLowerCase() === origin.toLowerCase() &&
+    route.destination.toLowerCase() === destination.toLowerCase()
+  );
+}
   async function searchPlaces(query) {
     if (!query || query.trim().length < 2 || !validateSetup()) return [];
     const encoded = encodeURIComponent(query + ' Cebu Philippines');
@@ -193,7 +259,7 @@
     return best;
   }
 
-  function recommendJeepneyRoute(start, end, originText = '', destinationText = '') {
+  function recommendJeepneyRoute(start, end) {
   if (!jeepneyRoutesGeoJSON || !jeepneyRoutesGeoJSON.features) return null;
 
   let best = null;
@@ -204,41 +270,12 @@
     const originDistance = nearestPointDistance(start, coords);
     const destinationDistance = nearestPointDistance(end, coords);
 
-    if (destinationDistance > 3 || destinationDistance > 5){return;}
-
-    let totalScore = originDistance + destinationDistance;
-
-    const props = feature.properties || {};
-
-    const aliases = (props.aliases || []).map(a =>
-      String(a).toLowerCase()
-    );
-
-    const originLower = originText.toLowerCase();
-    const destinationLower = destinationText.toLowerCase();
-
-    const originMatch = aliases.some(alias =>
-      originLower.includes(alias)
-    );
-
-    const destinationMatch = aliases.some(alias =>
-      destinationLower.includes(alias)
-    );
-
-    // BIG BOOST if origin matches
-    if (originMatch) {
-      totalScore -= 5000;
+    // HARD FILTER
+    if (originDistance > 5 || destinationDistance > 5) {
+      return;
     }
 
-    // BIG BOOST if destination matches
-    if (destinationMatch) {
-      totalScore -= 5000;
-    }
-
-    // MASSIVE BOOST if BOTH match
-    if (originMatch && destinationMatch) {
-      totalScore -= 15000;
-    }
+    const totalScore = originDistance + destinationDistance;
 
     if (!best || totalScore < best.totalScore) {
       best = {
@@ -277,6 +314,28 @@
     });
   }
 
+
+  // ===================================
+// CEBU PUJ FARE ESTIMATION
+// ===================================
+
+function calculateFare(distanceMeters) {
+  const distanceKm = distanceMeters / 1000;
+
+  const baseFare = 13;
+
+  // Minimum fare covers first 4 km
+  if (distanceKm <= 4) {
+    return baseFare.toFixed(2);
+  }
+
+  const extraKm = distanceKm - 4;
+
+  // ₱1.50 per succeeding km
+  const additionalFare = Math.ceil(extraKm) * 1.5;
+
+  return (baseFare + additionalFare).toFixed(2);
+}
   async function drawRoute(start, end) {
     const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true&access_token=${encodeURIComponent(token())}`;
     const response = await fetch(url);
@@ -285,6 +344,7 @@
     if (!data.routes || !data.routes.length) throw new Error('No route found.');
 
     const route = data.routes[0];
+    const estimatedFare = calculateFare(route.distance);
     if (map.getLayer('route-line')) map.removeLayer('route-line');
     if (map.getSource('route')) map.removeSource('route');
 
@@ -309,16 +369,47 @@
     bounds.extend(end);
     map.fitBounds(bounds, { padding: 80 });
 
-    if (jeepneyMatch) {
-      const p = jeepneyMatch.feature.properties;
-      setJeepneyResult(`
-        <b>Recommended jeepney route:</b> ${p.code} - ${p.name}<br>
-        <small>Origin is about ${(jeepneyMatch.originDistance / 1000).toFixed(2)} km from this route. Destination is about ${(jeepneyMatch.destinationDistance / 1000).toFixed(2)} km from this route.</small><br>
-        <small class="warning">Prototype note: this uses old GTFS shape matching, so verify route accuracy manually.</small>
-      `);
-    } else {
-      setJeepneyResult('<b>No jeepney route data loaded.</b>');
+const originName = originInput.value.trim();
+const destinationName = destinationInput.value.trim();
+
+const curatedRoute = curatedRoutes.find(route =>
+  originName.toLowerCase().includes(route.origin.toLowerCase()) &&
+  destinationName.toLowerCase().includes(route.destination.toLowerCase())
+);
+
+if (curatedRoute) {
+
+  drawRecommendedJeepneyRoute({
+    feature: {
+      type: "Feature",
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          curatedLocations[curatedRoute.origin],
+          curatedLocations[curatedRoute.destination]
+        ]
+      }
     }
+  });
+
+  setJeepneyResult(`
+    <b>Recommended jeepney route:</b><br>
+    ${curatedRoute.code} - ${curatedRoute.name}<br>
+    <b>Estimated Fare:</b> ₱${estimatedFare}
+  `);
+}
+else if (jeepneyMatch) {
+  const p = jeepneyMatch.feature.properties;
+
+  setJeepneyResult(`
+    <b>Suggested route:</b><br>
+    ${p.code || 'Unknown'} - ${p.name || 'Name missing'}<br>
+    <b>Estimated Fare:</b> ₱${estimatedFare}
+  `);
+}
+else {
+  setJeepneyResult('<b>No jeepney route available.</b>');
+}
 
     setStatus(`Mapbox route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes. Orange line is the closest GTFS jeepney route.`, 'ok');
   }
@@ -333,9 +424,16 @@
         setStatus('Could not find one of the places. Try choosing from the suggestions.', 'error');
         return;
       }
-      setMarker('origin', originPlace.center);
-      setMarker('destination', destinationPlace.center);
-      await drawRoute(originPlace.center, destinationPlace.center);
+      const curatedOrigin = getCuratedLocation(originInput.value);
+      const curatedDestination = getCuratedLocation(destinationInput.value);
+
+      const start = curatedOrigin || originPlace.center;
+      const end = curatedDestination || destinationPlace.center;
+
+setMarker('origin', start);
+setMarker('destination', end);
+
+await drawRoute(start, end);
     } catch (err) {
       setStatus('Route error: ' + err.message, 'error');
       console.error(err);
