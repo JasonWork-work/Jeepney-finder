@@ -1,0 +1,823 @@
+[
+  {
+    "code": "06F",
+    "name": "GUADALUPE - CARBON - CAPITOL",
+    "shape_id": "06F",
+    "points": 111,
+    "stops": 50
+  },
+  {
+    "code": "06G",
+    "name": "GUADALUPE - TABOAN",
+    "shape_id": "06G",
+    "points": 99,
+    "stops": 40
+  },
+  {
+    "code": "22A",
+    "name": "MANDAUE (OUANO) - RECLAMATION - NBT - CARBON",
+    "shape_id": "22A",
+    "points": 84,
+    "stops": 63
+  },
+  {
+    "code": "06H",
+    "name": "GUADALUPE - CAPITOL - AYALA - SM",
+    "shape_id": "06H",
+    "points": 128,
+    "stops": 70
+  },
+  {
+    "code": "22B",
+    "name": "MANDAUE (OUANO) - AYALA - OSMEÑA BLVD. - CARBON",
+    "shape_id": "22B",
+    "points": 98,
+    "stops": 60
+  },
+  {
+    "code": "10C",
+    "name": "PARDO - IMUS - COLON - PANGANIBAN",
+    "shape_id": "10C",
+    "points": 124,
+    "stops": 90
+  },
+  {
+    "code": "22D",
+    "name": "MANDAUE (OUANO) - V. GULLAS - CEBU CITY HALL",
+    "shape_id": "22D",
+    "points": 83,
+    "stops": 56
+  },
+  {
+    "code": "10D",
+    "name": "PARDO (BULACAO/ST. PAUL) - PANGANIBAN - COLON - C. PADILLA",
+    "shape_id": "10D",
+    "points": 128,
+    "stops": 81
+  },
+  {
+    "code": "10E",
+    "name": "PARDO - COLON via P. Del Rosario - Junquera",
+    "shape_id": "10E",
+    "points": 122,
+    "stops": 81
+  },
+  {
+    "code": "62B",
+    "name": "PIT - OS - TALAMBAN - CARBON via Sikatuna",
+    "shape_id": "62B",
+    "points": 252,
+    "stops": 109
+  },
+  {
+    "code": "10F",
+    "name": "PARDO (BULACAO/ST. PAUL) - COLON via Tupas",
+    "shape_id": "10F",
+    "points": 128,
+    "stops": 88
+  },
+  {
+    "code": "22G",
+    "name": "MANDAUE (OUANO) - V. GULLAS via A. Soriano - Urot",
+    "shape_id": "22G",
+    "points": 86,
+    "stops": 59
+  },
+  {
+    "code": "62C",
+    "name": "PIT - OS - TALAMBAN - CARBON via Junquera",
+    "shape_id": "62C",
+    "points": 241,
+    "stops": 101
+  },
+  {
+    "code": "10G",
+    "name": "PARDO - COLON via C. Padilla",
+    "shape_id": "10G",
+    "points": 126,
+    "stops": 72
+  },
+  {
+    "code": "10H",
+    "name": "PARDO (BULACAO/ST. PAUL) - SM - NBT via T. Padilla",
+    "shape_id": "10H",
+    "points": 187,
+    "stops": 117
+  },
+  {
+    "code": "10J",
+    "name": "PARDO - SM via N. Bacalso - Sikatuna",
+    "shape_id": "10J",
+    "points": 171,
+    "stops": 124
+  },
+  {
+    "code": "10K",
+    "name": "PARDO (BULACAO) - MAGALLANES - C. PADILLA",
+    "shape_id": "10K",
+    "points": 128,
+    "stops": 88
+  },
+  {
+    "code": "10M",
+    "name": "PARDO - COLON - SM via Panganiban",
+    "shape_id": "10M",
+    "points": 170,
+    "stops": 104
+  },
+  {
+    "code": "10O",
+    "name": "PARDO (BULACAO/ST. PAUL) - MAGALLANES",
+    "shape_id": "10O",
+    "points": 145,
+    "stops": 97
+  },
+  {
+    "code": "07A",
+    "name": "BANAWA - TABOAN - CARBON",
+    "shape_id": "07A",
+    "points": 113,
+    "stops": 40
+  },
+  {
+    "code": "07B",
+    "name": "BANAWA - CAPITOL - CARBON",
+    "shape_id": "07B",
+    "points": 111,
+    "stops": 47
+  },
+  {
+    "code": "07C",
+    "name": "BANAWA - B. RODRIGUEZ - CARBON",
+    "shape_id": "07C",
+    "points": 113,
+    "stops": 37
+  },
+  {
+    "code": "07D",
+    "name": "BANAWA - CARBON via Capitol",
+    "shape_id": "07D",
+    "points": 110,
+    "stops": 45
+  },
+  {
+    "code": "11A",
+    "name": "INAYAWAN - TABOAN - COLON - CARLOCK",
+    "shape_id": "11A",
+    "points": 152,
+    "stops": 68
+  },
+  {
+    "code": "13",
+    "name": "TALAMBAN (Name missing)",
+    "shape_id": "13",
+    "points": 127,
+    "stops": 68
+  },
+  {
+    "code": "11D",
+    "name": "INAYAWAN (LARAY) - PANGANIBAN - COLON - C. PADILLA",
+    "shape_id": "11D",
+    "points": 156,
+    "stops": 79
+  },
+  {
+    "code": "51E",
+    "name": "PUNG - OL SIBUGAY - LAHUG - CARBON via Escario",
+    "shape_id": "51E",
+    "points": 158,
+    "stops": 71
+  },
+  {
+    "code": "08E",
+    "name": "SAWANG CALERO - COLON via Tres de Abril",
+    "shape_id": "08E",
+    "points": 48,
+    "stops": 40
+  },
+  {
+    "code": "08F",
+    "name": "MAMBALING - COLON - SM via C. Padilla",
+    "shape_id": "08F",
+    "points": 131,
+    "stops": 84
+  },
+  {
+    "code": "08G",
+    "name": "ALUMNOS - COLON via C. Padilla - Tupas",
+    "shape_id": "08G",
+    "points": 91,
+    "stops": 60
+  },
+  {
+    "code": "12A",
+    "name": "LABANGON - CARBON - TRES DE ABRIL",
+    "shape_id": "12A",
+    "points": 80,
+    "stops": 57
+  },
+  {
+    "code": "12B",
+    "name": "LABANGON - USC - COLON",
+    "shape_id": "12B",
+    "points": 87,
+    "stops": 64
+  },
+  {
+    "code": "12C",
+    "name": "LABANGON - COLON - TRES DE ABRIL",
+    "shape_id": "12C",
+    "points": 89,
+    "stops": 59
+  },
+  {
+    "code": "12D",
+    "name": "LABANGON - SIKATUNA - COLON",
+    "shape_id": "12D",
+    "points": 87,
+    "stops": 59
+  },
+  {
+    "code": "25",
+    "name": "Name missing",
+    "shape_id": "25",
+    "points": 50,
+    "stops": 28
+  },
+  {
+    "code": "12E",
+    "name": "LABANGON - SM - NBT - via P. Del  Rosario",
+    "shape_id": "12E",
+    "points": 159,
+    "stops": 95
+  },
+  {
+    "code": "12F",
+    "name": "LABANGON - COLON - TABOAN - VIA SIT - V. Rama",
+    "shape_id": "12F",
+    "points": 91,
+    "stops": 62
+  },
+  {
+    "code": "64C",
+    "name": "BINALIW - TALAMBAN - CARBON via Sikatuna",
+    "shape_id": "64C",
+    "points": 206,
+    "stops": 88
+  },
+  {
+    "code": "12G",
+    "name": "LABANGON -  SM - via Taboan Colon",
+    "shape_id": "12G",
+    "points": 146,
+    "stops": 86
+  },
+  {
+    "code": "12H",
+    "name": "LABANGON (Name Missing)",
+    "shape_id": "12H",
+    "points": 167,
+    "stops": 110
+  },
+  {
+    "code": "12I",
+    "name": "LABANGON - PANGANIBAN - COLON - SM - NBT",
+    "shape_id": "12I",
+    "points": 164,
+    "stops": 91
+  },
+  {
+    "code": "12J",
+    "name": "LABANGON - JUNQUERA - COLON - SM - NBT",
+    "shape_id": "12J",
+    "points": 164,
+    "stops": 96
+  },
+  {
+    "code": "12K",
+    "name": "LABANGON - AYALA  via  A. Lopez - B. Rodriguez - Maxilom",
+    "shape_id": "12K",
+    "points": 134,
+    "stops": 68
+  },
+  {
+    "code": "12L",
+    "name": "LABANGON - AYALA VIA Escario - Banawa",
+    "shape_id": "12L",
+    "points": 146,
+    "stops": 63
+  },
+  {
+    "code": "12M",
+    "name": "LABANGON - COLON - MAGALLANES via Legaspi",
+    "shape_id": "12M",
+    "points": 88,
+    "stops": 61
+  },
+  {
+    "code": "12N",
+    "name": "LABANGON (Name missing)",
+    "shape_id": "12N",
+    "points": 86,
+    "stops": 35
+  },
+  {
+    "code": "09A",
+    "name": "BASAK (BAYANIHAN VILLAGE) - TABOAN - COLON - CARLOCK",
+    "shape_id": "09A",
+    "points": 97,
+    "stops": 69
+  },
+  {
+    "code": "09C",
+    "name": "BASAK - P. del ROSARIO - SIKATUNA - MAGALLANES",
+    "shape_id": "09C",
+    "points": 101,
+    "stops": 83
+  },
+  {
+    "code": "09F",
+    "name": "BASAK - COLON via P. Del Rosario- Junquera",
+    "shape_id": "09F",
+    "points": 106,
+    "stops": 88
+  },
+  {
+    "code": "09G",
+    "name": "BASAK - MAGALLANES via C. Padilla - Tupas",
+    "shape_id": "09G",
+    "points": 103,
+    "stops": 76
+  },
+  {
+    "code": "13B",
+    "name": "TALAMBAN - ECHAVEZ - CARBON",
+    "shape_id": "13B",
+    "points": 209,
+    "stops": 112
+  },
+  {
+    "code": "01B",
+    "name": "SAMBAG I (USC-GH) - COLON - PORT - SANCIANGKO - PRIVATE",
+    "shape_id": "01B",
+    "points": 72,
+    "stops": 40
+  },
+  {
+    "code": "09J",
+    "name": "BASAK (IBABAO) - COLON - SM via Panganiban - Magallanes",
+    "shape_id": "09J",
+    "points": 163,
+    "stops": 117
+  },
+  {
+    "code": "13C",
+    "name": "TALAMBAN - COLON VIA Echavez - Sikatuna",
+    "shape_id": "13C",
+    "points": 211,
+    "stops": 101
+  },
+  {
+    "code": "01C",
+    "name": "SAMBAG I (USC-GHS) - PIER AREA via Colon",
+    "shape_id": "01C",
+    "points": 70,
+    "stops": 37
+  },
+  {
+    "code": "09K",
+    "name": "BASAK (BAYANIHAN) - COLON via N. Bacalso",
+    "shape_id": "09K",
+    "points": 111,
+    "stops": 90
+  },
+  {
+    "code": "13D",
+    "name": "TALAMBAN - SM - via Escario - Gorordo - Plaza",
+    "shape_id": "13D",
+    "points": 208,
+    "stops": 124
+  },
+  {
+    "code": "65B",
+    "name": "GUBA - TALAMBAN - CARBON",
+    "shape_id": "65B",
+    "points": 214,
+    "stops": 106
+  },
+  {
+    "code": "01F",
+    "name": "SAMBAG II (SWU) - SM via Colon White Gold",
+    "shape_id": "01F",
+    "points": 83,
+    "stops": 47
+  },
+  {
+    "code": "01G",
+    "name": "SAMBAG I (USC-GH) - SM via Taboan Colon White Gold",
+    "shape_id": "01G",
+    "points": 95,
+    "stops": 58
+  },
+  {
+    "code": "13H",
+    "name": "PIT - OS - TALAMBAN  - MANDAUE (Ibabao)  via M. L. Quezon",
+    "shape_id": "13H",
+    "points": 111,
+    "stops": 43
+  },
+  {
+    "code": "01H",
+    "name": "SAMBAG II (SWU) - SM via Taboan Colon White Gold",
+    "shape_id": "01H",
+    "points": 100,
+    "stops": 62
+  },
+  {
+    "code": "13I",
+    "name": "PIT-OS - TALAMBAN - MANDAUE (Ibabao) via A. S. Fortuna",
+    "shape_id": "13I",
+    "points": 131,
+    "stops": 44
+  },
+  {
+    "code": "41D",
+    "name": "Name missing",
+    "shape_id": "41D",
+    "points": 125,
+    "stops": 76
+  },
+  {
+    "code": "01I",
+    "name": "SAMBAG II (SWU) - SM - AYALA",
+    "shape_id": "01I",
+    "points": 131,
+    "stops": 80
+  },
+  {
+    "code": "01K",
+    "name": "SAMBAG II (SWU) - SM  NORTH BUS TERMINAL",
+    "shape_id": "01K",
+    "points": 119,
+    "stops": 61
+  },
+  {
+    "code": "02A",
+    "name": "PIER AREA - CARBON - SANCIANGKO",
+    "shape_id": "02A",
+    "points": 73,
+    "stops": 51
+  },
+  {
+    "code": "14B",
+    "name": "MARTINEZ COMPOUND - CARBON via Osmeña Blvd.",
+    "shape_id": "14B",
+    "points": 78,
+    "stops": 41
+  },
+  {
+    "code": "43",
+    "name": "UNVERIFIED ROUTE",
+    "shape_id": "43",
+    "points": 121,
+    "stops": 77
+  },
+  {
+    "code": "02B",
+    "name": "PIER AREA - SOUTH BUS TERMINAL - COLON",
+    "shape_id": "02B",
+    "points": 89,
+    "stops": 53
+  },
+  {
+    "code": "14D",
+    "name": "CAPITOL - AYALA - COLON via F. Rmos",
+    "shape_id": "14D",
+    "points": 112,
+    "stops": 65
+  },
+  {
+    "code": "02E",
+    "name": "PIER AREA - COLON - SAMBG II (SWU)",
+    "shape_id": "02E",
+    "points": 101,
+    "stops": 66
+  },
+  {
+    "code": "42D",
+    "name": "Name missing",
+    "shape_id": "42D",
+    "points": 119,
+    "stops": 73
+  },
+  {
+    "code": "03A",
+    "name": "MABOLO (PANAGDAIT) - CARBON",
+    "shape_id": "03A",
+    "points": 107,
+    "stops": 56
+  },
+  {
+    "code": "03B",
+    "name": "MABOLO - OSMEÑA BLVD. - CARBON",
+    "shape_id": "03B",
+    "points": 94,
+    "stops": 61
+  },
+  {
+    "code": "03C",
+    "name": "MABOLO - CARBON - OSMEÑA BLVD",
+    "shape_id": "03C",
+    "points": 79,
+    "stops": 46
+  },
+  {
+    "code": "03D",
+    "name": "MABOLO - LAHUG -  CAPITOL - CARBON",
+    "shape_id": "03D",
+    "points": 107,
+    "stops": 79
+  },
+  {
+    "code": "03G",
+    "name": "MABOLO (Gochan) - CARBON",
+    "shape_id": "03G",
+    "points": 82,
+    "stops": 46
+  },
+  {
+    "code": "03K",
+    "name": "MABOLO - AYALA - COLON - SM - NORTH BUS TERMINAL",
+    "shape_id": "03K",
+    "points": 126,
+    "stops": 71
+  },
+  {
+    "code": "03L",
+    "name": "MABOLO (LUYO) - CARBON",
+    "shape_id": "03L",
+    "points": 99,
+    "stops": 66
+  },
+  {
+    "code": "03Q",
+    "name": "MABOLO - AYALA - SM",
+    "shape_id": "03Q",
+    "points": 73,
+    "stops": 42
+  },
+  {
+    "code": "60",
+    "name": "BONBON - LAHUG - CARBON",
+    "shape_id": "60",
+    "points": 156,
+    "stops": 65
+  },
+  {
+    "code": "04C",
+    "name": "LAHUG - GEN. MAXILOM - RAMOS - CARBON",
+    "shape_id": "04C",
+    "points": 125,
+    "stops": 55
+  },
+  {
+    "code": "04D",
+    "name": "LAHUG (PLAZA HOUSING) - MAGALLANES - CARBON",
+    "shape_id": "04D",
+    "points": 166,
+    "stops": 78
+  },
+  {
+    "code": "04E",
+    "name": "LAHUG (CAMPO) - MAGALLANES - TUPAS",
+    "shape_id": "04E",
+    "points": 128,
+    "stops": 72
+  },
+  {
+    "code": "04I",
+    "name": "PLAZA HOUSING - LAHUG - CARBON via F. Ramos",
+    "shape_id": "04I",
+    "points": 171,
+    "stops": 70
+  },
+  {
+    "code": "04L",
+    "name": "LAHUG (JY SQUARE)  - SM  via AYALA",
+    "shape_id": "04L",
+    "points": 83,
+    "stops": 45
+  },
+  {
+    "code": "17B",
+    "name": "APAS - CARBON via Escario OsmeÃ±a Blvd",
+    "shape_id": "17B",
+    "points": 161,
+    "stops": 61
+  },
+  {
+    "code": "17C",
+    "name": "APAS - CARBON via Gen. Maxilom - F. Ramos",
+    "shape_id": "17C",
+    "points": 175,
+    "stops": 67
+  },
+  {
+    "code": "29D",
+    "name": "Name missing",
+    "shape_id": "29D",
+    "points": 47,
+    "stops": 28
+  },
+  {
+    "code": "17D",
+    "name": "APAS - LAHUG - CARBON via Escario",
+    "shape_id": "17D",
+    "points": 167,
+    "stops": 67
+  },
+  {
+    "code": "21A",
+    "name": "MANDAUE(Ibabao) - RECALAMATION - CARBON",
+    "shape_id": "21A",
+    "points": 84,
+    "stops": 62
+  },
+  {
+    "code": "21B",
+    "name": "MANDAUE(Ibabao) - AYALA - OSMEÑA BLVD. - CARBON",
+    "shape_id": "21B",
+    "points": 104,
+    "stops": 54
+  },
+  {
+    "code": "21D",
+    "name": "MANDAUE(Ibabao) - V. GULLAS - CEBU CITY HALL",
+    "shape_id": "21D",
+    "points": 81,
+    "stops": 59
+  },
+  {
+    "code": "21F",
+    "name": "MANDAUE(Ibabao) (Name missing)",
+    "shape_id": "21F",
+    "points": 85,
+    "stops": 56
+  },
+  {
+    "code": "21G",
+    "name": "MANDAUE (Ibabao) (Name missing)",
+    "shape_id": "21G",
+    "points": 85,
+    "stops": 57
+  },
+  {
+    "code": "06A",
+    "name": "GUADALUPE - TABOAN - CARBON",
+    "shape_id": "06A",
+    "points": 117,
+    "stops": 53
+  },
+  {
+    "code": "06B",
+    "name": "GUADALUPE - CAPITOL - CARBON",
+    "shape_id": "06B",
+    "points": 111,
+    "stops": 53
+  },
+  {
+    "code": "06C",
+    "name": "GUADALUPE - B. RODRIGUEZ - CARBON",
+    "shape_id": "06C",
+    "points": 113,
+    "stops": 42
+  },
+  {
+    "code": "06D",
+    "name": "GUADALUPE - SINGSON VILLAGE - COLON",
+    "shape_id": "06D",
+    "points": 79,
+    "stops": 40
+  },
+
+  {
+  "code": "10C",
+  "name": "PARDO - IMUS - COLON - PANGANIBAN",
+  "shape_id": "10C",
+  "points": 124,
+  "stops": 90,
+  "aliases": [
+    "Pardo",
+    "Bulacao",
+    "Imus",
+    "Colon",
+    "USJR",
+    "University of San Jose Recoletos",
+    "Quad Mall",
+    "Unitop",
+    "Emall",
+    "Panganiban",
+    "South Bus Terminal"
+  ]
+},
+{
+  "code": "10E",
+  "name": "PARDO - COLON via P. Del Rosario - Junquera",
+  "shape_id": "10E",
+  "points": 122,
+  "stops": 81,
+  "aliases": [
+    "Pardo",
+    "Colon",
+    "P. Del Rosario",
+    "Junquera",
+    "USJR",
+    "University of San Jose Recoletos",
+    "Emall",
+    "Carbon",
+    "City Hall",
+    "Metro Colon"
+  ]
+},
+{
+  "code": "10G",
+  "name": "PARDO - COLON via C. Padilla",
+  "shape_id": "10G",
+  "points": 126,
+  "stops": 72,
+  "aliases": [
+    "Pardo",
+    "Colon",
+    "C. Padilla",
+    "USJR",
+    "Quad Mall",
+    "Carbon",
+    "South Bus",
+    "Metro Colon"
+  ]
+},
+{
+  "code": "12B",
+  "name": "LABANGON - USC - COLON",
+  "shape_id": "12B",
+  "points": 87,
+  "stops": 64,
+  "aliases": [
+    "Labangon",
+    "USC",
+    "University of San Carlos",
+    "Colon",
+    "Downtown Cebu",
+    "Main Campus",
+    "South Road"
+  ]
+},
+{
+  "code": "12L",
+  "name": "LABANGON - AYALA VIA Escario - Banawa",
+  "shape_id": "12L",
+  "points": 146,
+  "stops": 63,
+  "aliases": [
+    "Labangon",
+    "Ayala",
+    "Ayala Center Cebu",
+    "Escario",
+    "Banawa",
+    "Fuente",
+    "Cebu Business Park"
+  ]
+},
+{
+  "code": "04L",
+  "name": "LAHUG (JY SQUARE) - SM via AYALA",
+  "shape_id": "04L",
+  "points": 83,
+  "stops": 45,
+  "aliases": [
+    "Lahug",
+    "JY Square",
+    "IT Park",
+    "Ayala",
+    "SM Cebu",
+    "North Bus Terminal",
+    "Cebu IT Park"
+  ]
+},
+{
+  "code": "17B",
+  "name": "APAS - CARBON via Escario Osmeña Blvd",
+  "shape_id": "17B",
+  "points": 161,
+  "stops": 61,
+  "aliases": [
+    "Apas",
+    "IT Park",
+    "Escario",
+    "Fuente",
+    "Carbon",
+    "Osmeña Boulevard",
+    "Cebu Doctors"
+  ]
+}
+]

@@ -5,6 +5,7 @@
   const originSuggestions = document.getElementById('originSuggestions');
   const destinationSuggestions = document.getElementById('destinationSuggestions');
   const routeBtn = document.getElementById('routeBtn');
+  const jeepneyResult = document.getElementById('jeepneyResult');
 
   const CEBU_CENTER = [123.8854, 10.3157];
   const CEBU_BOUNDS = [[123.25, 9.35], [124.45, 11.35]];
@@ -15,10 +16,15 @@
   let destinationPlace = null;
   let originMarker = null;
   let destinationMarker = null;
+  let jeepneyRoutesGeoJSON = null;
 
   function setStatus(message, type = '') {
     statusBox.textContent = message;
     statusBox.className = 'status ' + type;
+  }
+
+  function setJeepneyResult(html) {
+    if (jeepneyResult) jeepneyResult.innerHTML = html;
   }
 
   window.addEventListener('error', function (event) {
@@ -45,6 +51,29 @@
     return true;
   }
 
+  async function loadJeepneyRoutes() {
+    const response = await fetch('data/cebu_routes.geojson');
+    if (!response.ok) throw new Error('Could not load data/cebu_routes.geojson. Use a local server, not direct file opening.');
+    jeepneyRoutesGeoJSON = await response.json();
+
+    map.addSource('cebu-jeepney-routes', {
+      type: 'geojson',
+      data: jeepneyRoutesGeoJSON
+    });
+
+    map.addLayer({
+      id: 'cebu-jeepney-routes-line',
+      type: 'line',
+      source: 'cebu-jeepney-routes',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': '#777777',
+        'line-opacity': 0.35,
+        'line-width': 2
+      }
+    });
+  }
+
   function initMap() {
     if (!validateSetup()) return;
 
@@ -61,9 +90,14 @@
 
     map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
 
-    map.on('load', function () {
-      map.fitBounds(CEBU_BOUNDS, { padding: 40 });
-      setStatus('Map loaded. Type origin and destination, then click Find Route.', 'ok');
+    map.on('load', async function () {
+      try {
+        await loadJeepneyRoutes();
+        map.fitBounds(CEBU_BOUNDS, { padding: 40 });
+        setStatus('Map loaded with Cebu jeepney route data. Type origin and destination, then click Find Route.', 'ok');
+      } catch (err) {
+        setStatus('Map loaded, but jeepney JSON failed: ' + err.message, 'error');
+      }
     });
 
     map.on('error', function (e) {
@@ -140,6 +174,109 @@
     }
   }
 
+  function distanceMeters(a, b) {
+    const R = 6371000;
+    const lat1 = a[1] * Math.PI / 180;
+    const lat2 = b[1] * Math.PI / 180;
+    const dLat = (b[1] - a[1]) * Math.PI / 180;
+    const dLng = (b[0] - a[0]) * Math.PI / 180;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+  }
+
+  function nearestPointDistance(point, coordinates) {
+    let best = Infinity;
+    coordinates.forEach(coord => {
+      const d = distanceMeters(point, coord);
+      if (d < best) best = d;
+    });
+    return best;
+  }
+
+  function recommendJeepneyRoute(start, end, originText = '', destinationText = '') {
+  if (!jeepneyRoutesGeoJSON || !jeepneyRoutesGeoJSON.features) return null;
+
+  let best = null;
+
+  jeepneyRoutesGeoJSON.features.forEach(feature => {
+    const coords = feature.geometry.coordinates || [];
+
+    const originDistance = nearestPointDistance(start, coords);
+    const destinationDistance = nearestPointDistance(end, coords);
+
+    if (destinationDistance > 3 || destinationDistance > 5){return;}
+
+    let totalScore = originDistance + destinationDistance;
+
+    const props = feature.properties || {};
+
+    const aliases = (props.aliases || []).map(a =>
+      String(a).toLowerCase()
+    );
+
+    const originLower = originText.toLowerCase();
+    const destinationLower = destinationText.toLowerCase();
+
+    const originMatch = aliases.some(alias =>
+      originLower.includes(alias)
+    );
+
+    const destinationMatch = aliases.some(alias =>
+      destinationLower.includes(alias)
+    );
+
+    // BIG BOOST if origin matches
+    if (originMatch) {
+      totalScore -= 5000;
+    }
+
+    // BIG BOOST if destination matches
+    if (destinationMatch) {
+      totalScore -= 5000;
+    }
+
+    // MASSIVE BOOST if BOTH match
+    if (originMatch && destinationMatch) {
+      totalScore -= 15000;
+    }
+
+    if (!best || totalScore < best.totalScore) {
+      best = {
+        feature,
+        originDistance,
+        destinationDistance,
+        totalScore
+      };
+    }
+  });
+
+  return best;
+}
+
+  function drawRecommendedJeepneyRoute(match) {
+    if (!match) return;
+
+    if (map.getLayer('recommended-jeepney-line')) map.removeLayer('recommended-jeepney-line');
+    if (map.getSource('recommended-jeepney')) map.removeSource('recommended-jeepney');
+
+    map.addSource('recommended-jeepney', {
+      type: 'geojson',
+      data: match.feature
+    });
+
+    map.addLayer({
+      id: 'recommended-jeepney-line',
+      type: 'line',
+      source: 'recommended-jeepney',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': '#ff8c00',
+        'line-width': 6,
+        'line-opacity': 0.95
+      }
+    });
+  }
+
   async function drawRoute(start, end) {
     const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true&access_token=${encodeURIComponent(token())}`;
     const response = await fetch(url);
@@ -155,15 +292,35 @@
     map.addLayer({
       id: 'route-line', type: 'line', source: 'route',
       layout: { 'line-join': 'round', 'line-cap': 'round' },
-      paint: { 'line-color': '#1f6feb', 'line-width': 6 }
+      paint: { 'line-color': '#1f6feb', 'line-width': 5 }
     });
+
+    const jeepneyMatch = recommendJeepneyRoute(
+      start,
+      end,
+      originInput.value,
+      destinationInput.value
+    );
+    drawRecommendedJeepneyRoute(jeepneyMatch);
 
     const bounds = new mapboxgl.LngLatBounds(start, start);
     route.geometry.coordinates.forEach(c => bounds.extend(c));
+    if (jeepneyMatch) jeepneyMatch.feature.geometry.coordinates.forEach(c => bounds.extend(c));
     bounds.extend(end);
     map.fitBounds(bounds, { padding: 80 });
 
-    setStatus(`Route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes.`, 'ok');
+    if (jeepneyMatch) {
+      const p = jeepneyMatch.feature.properties;
+      setJeepneyResult(`
+        <b>Recommended jeepney route:</b> ${p.code} - ${p.name}<br>
+        <small>Origin is about ${(jeepneyMatch.originDistance / 1000).toFixed(2)} km from this route. Destination is about ${(jeepneyMatch.destinationDistance / 1000).toFixed(2)} km from this route.</small><br>
+        <small class="warning">Prototype note: this uses old GTFS shape matching, so verify route accuracy manually.</small>
+      `);
+    } else {
+      setJeepneyResult('<b>No jeepney route data loaded.</b>');
+    }
+
+    setStatus(`Mapbox route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes. Orange line is the closest GTFS jeepney route.`, 'ok');
   }
 
   async function findRoute() {
