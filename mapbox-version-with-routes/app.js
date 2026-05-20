@@ -139,9 +139,13 @@ const curatedRoutes = [
     map = new mapboxgl.Map({
       container: 'map',
       style: 'mapbox://styles/mapbox/streets-v12',
-      center: CEBU_CENTER,
-      zoom: 10,
-      maxBounds: [[122.95, 9.05], [124.75, 11.65]]
+      center: [123.8854, 10.3157],
+
+      zoom: 11,
+
+      maxBounds: [
+      [123.70, 10.18],
+      [124.05, 10.45]]
     });
 
     map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
@@ -280,7 +284,7 @@ function getCuratedRoute(origin, destination) {
     const destinationDistance = nearestPointDistance(end, coords);
 
     // HARD FILTER
-    if (originDistance > 5 || destinationDistance > 5) {
+    if (originDistance > 10000 || destinationDistance > 10000) {
       return;
     }
 
@@ -364,27 +368,53 @@ function calculateFare(distanceMeters) {
       paint: { 'line-color': '#1f6feb', 'line-width': 5 }
     });
 
-    const jeepneyMatch = recommendJeepneyRoute(
-      start,
-      end,
-      originInput.value,
-      destinationInput.value
-    );
-    drawRecommendedJeepneyRoute(jeepneyMatch);
+    const originName = originInput.value.trim().toLowerCase();
+const destinationName = destinationInput.value.trim().toLowerCase();
+
+const curatedRoute = curatedRoutes.find(route =>
+  originName.includes(route.origin.toLowerCase()) &&
+  destinationName.includes(route.destination.toLowerCase())
+);
+
+let jeepneyMatch = null;
+
+// PRIORITIZE CURATED ROUTES
+if (curatedRoute) {
+
+  jeepneyMatch = {
+    feature: {
+      type: "Feature",
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          curatedLocations[curatedRoute.origin],
+          curatedLocations[curatedRoute.destination]
+        ]
+      },
+      properties: {
+        code: curatedRoute.code,
+        name: curatedRoute.name
+      }
+    }
+  };
+
+} else {
+
+  jeepneyMatch = recommendJeepneyRoute(
+    start,
+    end,
+    originInput.value,
+    destinationInput.value
+  );
+}
+
+drawRecommendedJeepneyRoute(jeepneyMatch);
 
     const bounds = new mapboxgl.LngLatBounds(start, start);
     route.geometry.coordinates.forEach(c => bounds.extend(c));
     if (jeepneyMatch) jeepneyMatch.feature.geometry.coordinates.forEach(c => bounds.extend(c));
     bounds.extend(end);
     map.fitBounds(bounds, { padding: 80 });
-
-const originName = originInput.value.trim();
-const destinationName = destinationInput.value.trim();
-
-const curatedRoute = curatedRoutes.find(route =>
-  originName.toLowerCase().includes(route.origin.toLowerCase()) &&
-  destinationName.toLowerCase().includes(route.destination.toLowerCase())
-);
 
 if (curatedRoute) {
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jeepney Finder Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to right, #f4f7f4, #eef6ee);
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      width:100%;
+      height:70px;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 60px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:bold;
+      color:#16a34a;
+    }
+
+    .nav-btn{
+      padding:10px 22px;
+      border:none;
+      background:#16a34a;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .nav-btn:hover{
+      background:#15803d;
+    }
+
+    /* MAIN */
+    .main{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .login-container{
+      width:420px;
+      background:white;
+      padding:45px;
+      border-radius:18px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.12);
+      text-align:center;
+    }
+
+    .title{
+      font-size:40px;
+      font-weight:bold;
+      margin-bottom:15px;
+      color:#111827;
+    }
+
+    .subtitle{
+      color:#6b7280;
+      font-size:15px;
+      margin-bottom:35px;
+      line-height:1.5;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+      text-align:left;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:bold;
+      color:#374151;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:14px;
+      border:1px solid #d1d5db;
+      border-radius:10px;
+      font-size:15px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border-color:#16a34a;
+    }
+
+    .login-btn{
+      width:100%;
+      padding:14px;
+      background:#16a34a;
+      border:none;
+      color:white;
+      font-size:16px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .login-btn:hover{
+      background:#15803d;
+    }
+
+    .error{
+      color:red;
+      margin-top:15px;
+      font-size:14px;
+    }
+
+    .demo{
+      margin-top:25px;
+      background:#f3f4f6;
+      padding:12px;
+      border-radius:10px;
+      font-size:13px;
+      color:#4b5563;
+      line-height:1.6;
+    }
+
+    @media(max-width:500px){
+
+      .navbar{
+        padding:0 20px;
+      }
+
+      .login-container{
+        width:100%;
+        padding:35px 25px;
+      }
+
+      .title{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">Jeepney Finder</div>
+    <button class="nav-btn">Login</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="login-container">
+
+      <div class="title">Find Your Route in Cebu</div>
+
+      <div class="subtitle">
+        Navigate Cebu jeepney routes with route recommendations and fare estimates.
+      </div>
+
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+
+      <button class="login-btn" onclick="login()">
+        Login
+      </button>
+
+      <div class="error" id="error"></div>
+
+      <div class="demo">
+        Demo Account<br>
+        Username: <b>testuser</b><br>
+        Password: <b>password</b>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function login(){
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const error = document.getElementById("error");
+
+      if(username === "testuser" && password === "password"){
+
+        window.location.href = "map.html";
+
+      }else{
+
+        error.innerHTML = "Invalid username or password.";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeepney Finder</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="panel">
+    <h1>Jeepney Finder</h1>
+
+    <div class="top-buttons">
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+    <div class="inputs">
+      <div class="field">
+        <input id="origin" type="text" placeholder="Origin e.g. SM City Cebu" autocomplete="off" />
+        <div id="originSuggestions" class="suggestions"></div>
+      </div>
+      <div class="field">
+        <input id="destination" type="text" placeholder="Destination e.g. Ayala Center Cebu" autocomplete="off" />
+        <div id="destinationSuggestions" class="suggestions"></div>
+      </div>
+      <button id="routeBtn">Find Route</button>
+    </div>
+
+    <div class="samples">
+      <button data-origin="SM City Cebu" data-destination="Ayala Center Cebu">SM Cebu → Ayala</button>
+      <button data-origin="IT Park Cebu" data-destination="Mactan Cebu International Airport">IT Park → Airport</button>
+      <button data-origin="University of San Carlos Main" data-destination="Colon Street Cebu">USC → Colon</button>
+    </div>
+
+    <div id="status" class="status">Starting...</div>
+    <div id="jeepneyResult" class="jeepney-result">Jeepney route result will appear here.</div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- IMPORTANT: config.js must load before app.js -->
+  <script src="config.js?v=20260503"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="app.js?v=20260503"></script>
+
+  <script>
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    window.location.href = "index.html";
+  });
+</script>
+
+</body>
+</html>
