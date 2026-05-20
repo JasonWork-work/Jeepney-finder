@@ -168,15 +168,24 @@ const curatedRoutes = [
   }
 
   function getCuratedLocation(name) {
-  return curatedLocations[name] || null;
+  if (!name || typeof name !== 'string') return null;
+  const exact = curatedLocations[name];
+  if (exact) return exact;
+  const lower = name.trim().toLowerCase();
+  const fuzzyKey = Object.keys(curatedLocations).find(key => lower.includes(key.toLowerCase()));
+  return fuzzyKey ? curatedLocations[fuzzyKey] : null;
 }
 
 function getCuratedRoute(origin, destination) {
+  if (!origin || !destination) return null;
+  const lowerOrigin = origin.toLowerCase();
+  const lowerDestination = destination.toLowerCase();
   return curatedRoutes.find(route =>
-    route.origin.toLowerCase() === origin.toLowerCase() &&
-    route.destination.toLowerCase() === destination.toLowerCase()
+    lowerOrigin.includes(route.origin.toLowerCase()) &&
+    lowerDestination.includes(route.destination.toLowerCase())
   );
 }
+
   async function searchPlaces(query) {
     if (!query || query.trim().length < 2 || !validateSetup()) return [];
     const encoded = encodeURIComponent(query + ' Cebu Philippines');
@@ -408,7 +417,10 @@ else if (jeepneyMatch) {
   `);
 }
 else {
-  setJeepneyResult('<b>No jeepney route available.</b>');
+  setJeepneyResult(`
+    <b>No jeepney route available.</b><br>
+    <b>Estimated Fare:</b> ₱${estimatedFare}
+  `);
 }
 
     setStatus(`Mapbox route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes. Orange line is the closest GTFS jeepney route.`, 'ok');
