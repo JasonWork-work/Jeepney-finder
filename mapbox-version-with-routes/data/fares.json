@@ -1,0 +1,17 @@
+[
+  { "distance": 1, "regular": 13.00, "discounted": 10.50 },
+  { "distance": 2, "regular": 13.00, "discounted": 10.50 },
+  { "distance": 3, "regular": 13.00, "discounted": 10.50 },
+  { "distance": 4, "regular": 13.00, "discounted": 10.50 },
+  { "distance": 5, "regular": 14.75, "discounted": 11.75 },
+  { "distance": 6, "regular": 16.50, "discounted": 13.25 },
+  { "distance": 7, "regular": 18.50, "discounted": 14.75 },
+  { "distance": 8, "regular": 20.25, "discounted": 16.25 },
+  { "distance": 9, "regular": 22.00, "discounted": 17.50 },
+  { "distance": 10, "regular": 23.75, "discounted": 19.00 },
+  { "distance": 11, "regular": 25.50, "discounted": 20.50 },
+  { "distance": 12, "regular": 27.50, "discounted": 22.00 },
+  { "distance": 13, "regular": 29.25, "discounted": 23.25 },
+  { "distance": 14, "regular": 31.00, "discounted": 24.75 },
+  { "distance": 15, "regular": 32.75, "discounted": 26.25 }
+]

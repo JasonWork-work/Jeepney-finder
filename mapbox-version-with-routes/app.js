@@ -17,7 +17,7 @@
   let originMarker = null;
   let destinationMarker = null;
   let jeepneyRoutesGeoJSON = null;
-
+  let fareData = [];
   // ===================================
 // CURATED LOCATIONS
 // ===================================
@@ -130,6 +130,18 @@ const curatedRoutes = [
     });
   }
 
+  async function loadFareData() {
+
+  const response = await fetch('data/fares.json');
+
+  if (!response.ok) {
+    throw new Error('Could not load fares.json');
+  }
+
+  fareData = await response.json();
+
+}
+
   function initMap() {
     if (!validateSetup()) return;
 
@@ -153,6 +165,7 @@ const curatedRoutes = [
     map.on('load', async function () {
       try {
         await loadJeepneyRoutes();
+        await loadFareData();
         map.fitBounds(CEBU_BOUNDS, { padding: 40 });
         setStatus('Map loaded with Cebu jeepney route data. Type origin and destination, then click Find Route.', 'ok');
       } catch (err) {
@@ -333,21 +346,24 @@ function getCuratedRoute(origin, destination) {
 // ===================================
 
 function calculateFare(distanceMeters) {
-  const distanceKm = distanceMeters / 1000;
 
-  const baseFare = 13;
+  const distanceKm = Math.ceil(distanceMeters / 1000);
 
-  // Minimum fare covers first 4 km
-  if (distanceKm <= 4) {
-    return baseFare.toFixed(2);
+  const matchedFare = fareData.find(
+    fare => fare.distance === distanceKm
+  );
+
+  if (matchedFare) {
+
+    return matchedFare.regular.toFixed(2);
+
   }
 
-  const extraKm = distanceKm - 4;
+  // fallback if beyond JSON table
+  const extraFare = 13 + ((distanceKm - 4) * 1.5);
 
-  // ₱1.50 per succeeding km
-  const additionalFare = Math.ceil(extraKm) * 1.5;
+  return extraFare.toFixed(2);
 
-  return (baseFare + additionalFare).toFixed(2);
 }
   async function drawRoute(start, end) {
     const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true&access_token=${encodeURIComponent(token())}`;
