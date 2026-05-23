@@ -7,6 +7,8 @@
   const routeBtn = document.getElementById('routeBtn');
   const jeepneyResult = document.getElementById('jeepneyResult');
   const passengerTypeSelect = document.getElementById('passengerType');
+  const myLocationBtn = document.getElementById("myLocationBtn");
+
 
   const CEBU_CENTER = [123.8854, 10.3157];
   const CEBU_BOUNDS = [[123.25, 9.35], [124.45, 11.35]];
@@ -118,7 +120,7 @@ const curatedRoutes = [
       data: jeepneyRoutesGeoJSON
     });
 
-    map.addLayer({
+    /* map.addLayer({
       id: 'cebu-jeepney-routes-line',
       type: 'line',
       source: 'cebu-jeepney-routes',
@@ -128,7 +130,7 @@ const curatedRoutes = [
         'line-opacity': 0.35,
         'line-width': 2
       }
-    });
+    }); */
   }
 
   async function loadFareData() {
@@ -168,8 +170,7 @@ const curatedRoutes = [
         await loadJeepneyRoutes();
         await loadFareData();
         map.fitBounds(CEBU_BOUNDS, { padding: 40 });
-        setStatus('Map loaded with Cebu jeepney route data. Type origin and destination, then click Find Route.', 'ok');
-      } catch (err) {
+        setStatus('Map loaded successfully. Type origin and destination, then click Find Route.', 'ok');      } catch (err) {
         setStatus('Map loaded, but jeepney JSON failed: ' + err.message, 'error');
       }
     });
@@ -449,17 +450,17 @@ if (curatedRoute) {
   );
 }
 
-drawRecommendedJeepneyRoute(jeepneyMatch);
+// drawRecommendedJeepneyRoute(jeepneyMatch);
 
     const bounds = new mapboxgl.LngLatBounds(start, start);
     route.geometry.coordinates.forEach(c => bounds.extend(c));
     if (jeepneyMatch) jeepneyMatch.feature.geometry.coordinates.forEach(c => bounds.extend(c));
     bounds.extend(end);
-    map.fitBounds(bounds, { padding: 80 });
+    map.fitBounds(bounds, { padding: 80, maxZoom:14 });
 
 if (curatedRoute) {
 
-  drawRecommendedJeepneyRoute({
+  /* drawRecommendedJeepneyRoute({
     feature: {
       type: "Feature",
       geometry: {
@@ -470,7 +471,7 @@ if (curatedRoute) {
         ]
       }
     }
-  });
+  }); */
 
  setJeepneyResult(`
   <b>Recommended jeepney route:</b><br>
@@ -497,8 +498,7 @@ else {
 `);
 }
 
-    setStatus(`Mapbox route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes. Orange line is the closest GTFS jeepney route.`, 'ok');
-  }
+setStatus(`Route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes.`, 'ok');}
 
   async function findRoute() {
     try {
@@ -530,6 +530,45 @@ await drawRoute(start, end);
   originInput.addEventListener('keydown', e => { if (e.key === 'Enter') findRoute(); });
   destinationInput.addEventListener('keydown', e => { if (e.key === 'Enter') findRoute(); });
 
+  myLocationBtn.addEventListener("click", () => {
+
+  if (!navigator.geolocation) {
+    alert("Geolocation is not supported by your browser.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+
+    (position) => {
+
+      const lng = position.coords.longitude;
+      const lat = position.coords.latitude;
+
+      originPlace = {
+        center: [lng, lat],
+        place_name: "My Current Location"
+      };
+
+      originInput.value = "My Current Location";
+
+      setMarker("origin", [lng, lat]);
+
+      map.flyTo({
+        center: [lng, lat],
+        zoom: 15
+      });
+
+    },
+
+    (error) => {
+      alert("Unable to retrieve location.");
+      console.error(error);
+    }
+
+  );
+
+  });
+
   document.querySelectorAll('.samples button').forEach(btn => {
     btn.addEventListener('click', () => {
       originInput.value = btn.dataset.origin;
@@ -546,6 +585,8 @@ await drawRoute(start, end);
       destinationSuggestions.style.display = 'none';
     }
   });
+
+
 
   initMap();
 })();
