@@ -6,6 +6,7 @@
   const destinationSuggestions = document.getElementById('destinationSuggestions');
   const routeBtn = document.getElementById('routeBtn');
   const jeepneyResult = document.getElementById('jeepneyResult');
+  const passengerTypeSelect = document.getElementById('passengerType');
 
   const CEBU_CENTER = [123.8854, 10.3157];
   const CEBU_BOUNDS = [[123.25, 9.35], [124.45, 11.35]];
@@ -345,7 +346,7 @@ function getCuratedRoute(origin, destination) {
 // CEBU PUJ FARE ESTIMATION
 // ===================================
 
-function calculateFare(distanceMeters) {
+function calculateFare(distanceMeters, passengerType = "regular") {
 
   const distanceKm = Math.ceil(distanceMeters / 1000);
 
@@ -353,17 +354,25 @@ function calculateFare(distanceMeters) {
     fare => fare.distance === distanceKm
   );
 
+  let fare;
+
   if (matchedFare) {
-
-    return matchedFare.regular.toFixed(2);
-
+    fare = parseFloat(matchedFare.regular);
+  } else {
+    // fallback if beyond JSON table
+    fare = 13 + ((distanceKm - 4) * 1.5);
   }
 
-  // fallback if beyond JSON table
-  const extraFare = 13 + ((distanceKm - 4) * 1.5);
+  // Apply 20% discount
+  if (
+    passengerType === "student" ||
+    passengerType === "senior" ||
+    passengerType === "pwd"
+  ) {
+    fare *= 0.80;
+  }
 
-  return extraFare.toFixed(2);
-
+  return fare.toFixed(2);
 }
   async function drawRoute(start, end) {
     const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true&access_token=${encodeURIComponent(token())}`;
@@ -373,7 +382,23 @@ function calculateFare(distanceMeters) {
     if (!data.routes || !data.routes.length) throw new Error('No route found.');
 
     const route = data.routes[0];
-    const estimatedFare = calculateFare(route.distance);
+
+const passengerType =
+  passengerTypeSelect
+    ? passengerTypeSelect.value
+    : "regular";
+
+const passengerLabel =
+  passengerTypeSelect
+    ? passengerTypeSelect.options[
+        passengerTypeSelect.selectedIndex
+      ].text
+    : "Regular Passenger";
+
+const estimatedFare = calculateFare(
+  route.distance,
+  passengerType
+); 
     if (map.getLayer('route-line')) map.removeLayer('route-line');
     if (map.getSource('route')) map.removeSource('route');
 
@@ -447,26 +472,29 @@ if (curatedRoute) {
     }
   });
 
-  setJeepneyResult(`
-    <b>Recommended jeepney route:</b><br>
-    ${curatedRoute.code} - ${curatedRoute.name}<br>
-    <b>Estimated Fare:</b> ₱${estimatedFare}
-  `);
+ setJeepneyResult(`
+  <b>Recommended jeepney route:</b><br>
+  ${curatedRoute.code} - ${curatedRoute.name}<br>
+  <b>Passenger Type:</b> ${passengerLabel}<br>
+  <b>Estimated Fare:</b> ₱${estimatedFare}
+`);
 }
 else if (jeepneyMatch) {
   const p = jeepneyMatch.feature.properties;
 
   setJeepneyResult(`
-    <b>Suggested route:</b><br>
-    ${p.code || 'Unknown'} - ${p.name || 'Name missing'}<br>
-    <b>Estimated Fare:</b> ₱${estimatedFare}
-  `);
+  <b>Suggested route:</b><br>
+  ${p.code || 'Unknown'} - ${p.name || 'Name missing'}<br>
+ <b>Passenger Type:</b> ${passengerLabel}<br>
+  <b>Estimated Fare:</b> ₱${estimatedFare}
+`);
 }
 else {
   setJeepneyResult(`
-    <b>No jeepney route available.</b><br>
-    <b>Estimated Fare:</b> ₱${estimatedFare}
-  `);
+  <b>No jeepney route available.</b><br>
+  <b>Passenger Type:</b> ${passengerLabel}<br>
+  <b>Estimated Fare:</b> ₱${estimatedFare}
+`);
 }
 
     setStatus(`Mapbox route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.round(route.duration / 60)} minutes. Orange line is the closest GTFS jeepney route.`, 'ok');

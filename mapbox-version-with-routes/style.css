@@ -161,3 +161,18 @@ body{
 #logoutBtn:hover{
   background:#b91c1c;
 }
+
+#passengerType {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+#passengerType:focus {
+  border-color: #2563eb;
+}
