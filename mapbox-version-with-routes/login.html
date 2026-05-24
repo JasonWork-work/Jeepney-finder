@@ -205,27 +205,33 @@
 
   </div>
 
+  <script src="users.js"></script>
+
+  <script src="auth.js"></script>
+
   <script>
 
     function login(){
 
       const username = document.getElementById("username").value;
       const password = document.getElementById("password").value;
-      const error = document.getElementById("error");
 
-      if(username === "testuser" && password === "password"){
+      if (authenticate(username, password)) {
 
-        window.location.href = "map.html";
+      localStorage.setItem("loggedIn", "true");
 
-      }else{
+      window.location.href = "map.html";
 
-        error.innerHTML = "Invalid username or password.";
+      } else {
+
+        alert("Invalid username or password");
 
       }
 
     }
 
   </script>
+
 
 </body>
 </html>
