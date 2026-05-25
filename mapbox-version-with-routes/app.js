@@ -353,9 +353,7 @@ function findRouteByAlias(input) {
   }
 
 
-  // ===================================
-// CEBU PUJ FARE ESTIMATION
-// ===================================
+ 
 
 function calculateFare(distanceMeters, passengerType = "regular") {
 
@@ -370,11 +368,9 @@ function calculateFare(distanceMeters, passengerType = "regular") {
   if (matchedFare) {
     fare = parseFloat(matchedFare.regular);
   } else {
-    // fallback if beyond JSON table
     fare = 13 + ((distanceKm - 4) * 1.5);
   }
 
-  // Apply 20% discount
   if (
     passengerType === "student" ||
     passengerType === "senior" ||
