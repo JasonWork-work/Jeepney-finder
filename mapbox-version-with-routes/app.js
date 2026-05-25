@@ -21,24 +21,19 @@
   let destinationMarker = null;
   let jeepneyRoutesGeoJSON = null;
   let fareData = [];
-  // ===================================
-// CURATED LOCATIONS
-// ===================================
 
-const curatedLocations = {
+
+  const curatedLocations = {
   "SM City Cebu": [123.9055, 10.3113],
   "Ayala Center Cebu": [123.9180, 10.3176],
   "IT Park": [123.9058, 10.3295],
   "Colon Street Cebu": [123.8997, 10.2955],
   "USC Main": [123.8990, 10.3007],
   "Pardo Church": [123.8725, 10.2814]
-};
+  };
 
-// ===================================
-// CURATED ROUTES
-// ===================================
 
-const curatedRoutes = [
+  const curatedRoutes = [
   {
     code: "04L",
     name: "SM City Cebu - Ayala",
@@ -203,6 +198,21 @@ function getCuratedRoute(origin, destination) {
     lowerOrigin.includes(route.origin.toLowerCase()) &&
     lowerDestination.includes(route.destination.toLowerCase())
   );
+}
+
+function findRouteByAlias(input) {
+
+  const lowerInput = input.toLowerCase();
+
+  return curatedRoutes.find(route =>
+
+    route.aliases &&
+    route.aliases.some(alias =>
+      lowerInput.includes(alias.toLowerCase())
+    )
+
+  );
+
 }
 
   async function searchPlaces(query) {
@@ -510,8 +520,12 @@ setStatus(`Route found: ${(route.distance / 1000).toFixed(2)} km, about ${Math.r
         setStatus('Could not find one of the places. Try choosing from the suggestions.', 'error');
         return;
       }
-      const curatedOrigin = getCuratedLocation(originInput.value);
-      const curatedDestination = getCuratedLocation(destinationInput.value);
+      const aliasOriginRoute = findRouteByAlias(originInput.value);
+      const aliasDestinationRoute = findRouteByAlias(destinationInput.value);
+
+      const curatedOrigin = getCuratedLocation(originInput.value) || (aliasOriginRoute ? curatedLocations[aliasOriginRoute.origin] : null);
+
+      const curatedDestination = getCuratedLocation(destinationInput.value) || (aliasDestinationRoute ? curatedLocations[aliasDestinationRoute.destination]: null);
 
       const start = curatedOrigin || originPlace.center;
       const end = curatedDestination || destinationPlace.center;
